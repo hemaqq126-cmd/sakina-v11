@@ -58,13 +58,13 @@ jobs:
       - name: Build release APK
         run: |
           set -o pipefail
-          flutter build apk --release 2>&1 | tee build.log
+          flutter build apk --release --split-per-abi 2>&1 | tee build.log
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: sakina-release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/*.apk
           if-no-files-found: error
           retention-days: 14
 
@@ -72,10 +72,10 @@ jobs:
         if: success()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.0
-          name: SAKINA 1.1.0
-          body: SAKINA 1.1.0 - prayer times and adhan.
-          files: build/app/outputs/flutter-apk/app-release.apk
+          tag_name: v1.1.0-arm64
+          name: SAKINA 1.1.0 arm64
+          body: SAKINA 1.1.0 - prayer times and adhan, arm64-v8a only.
+          files: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 
       - name: Report failure details
         if: failure()
